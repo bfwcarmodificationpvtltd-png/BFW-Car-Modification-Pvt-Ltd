@@ -1,0 +1,135 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "bfw_site_data": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.email == 'bfwcarmodificationpvtltd@gmail.com' && (auth.token.firebase.sign_in_provider == 'google.com' || auth.token.firebase.sign_in_provider == 'password')",
+      ".write": "auth != null && auth.token.email_verified == true && auth.token.email == 'bfwcarmodificationpvtltd@gmail.com' && (auth.token.firebase.sign_in_provider == 'google.com' || auth.token.firebase.sign_in_provider == 'password')",
+      "vehicles": {
+        ".read": true
+      },
+      "parts": {
+        ".read": true
+      },
+      "team": {
+        ".read": true
+      },
+      "socialLinks": {
+        ".read": true
+      },
+      "socialVideos": {
+        ".read": true
+      },
+      "siteContent": {
+        ".read": true
+      },
+      "services": {
+        ".read": true
+      },
+      "presentation": {
+        ".read": true,
+        "$key": {
+          ".validate": "newData.isString() && newData.val().length <= 2048"
+        }
+      }
+    },
+    "bfw_public_couriers": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email_verified == true && auth.token.email == 'bfwcarmodificationpvtltd@gmail.com' && (auth.token.firebase.sign_in_provider == 'google.com' || auth.token.firebase.sign_in_provider == 'password')"
+    },
+    "bfw_bookings": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.email == 'bfwcarmodificationpvtltd@gmail.com' && (auth.token.firebase.sign_in_provider == 'google.com' || auth.token.firebase.sign_in_provider == 'password')",
+      ".write": "auth != null && auth.token.email_verified == true && auth.token.email == 'bfwcarmodificationpvtltd@gmail.com' && (auth.token.firebase.sign_in_provider == 'google.com' || auth.token.firebase.sign_in_provider == 'password')",
+      "$id": {
+        ".write": "!data.exists() && newData.exists() && newData.child('status').val() == 'Pending'",
+        ".validate": "newData.hasChildren(['customerName','phone','vehicle','type','status'])",
+        "id": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "ref": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "trackingId": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "customerName": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "vehicle": {
+          ".validate": "newData.isString() && newData.val().length <= 160"
+        },
+        "type": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "item": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "partId": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "partImageUrl": {
+          ".validate": "newData.isString() && newData.val().length <= 2048"
+        },
+        "date": {
+          ".validate": "newData.isString() && newData.val().length <= 32"
+        },
+        "time": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "notes": {
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "extraNotes": {
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "createdAt": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "status": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "quantity": {
+          ".validate": "newData.isNumber() || newData.isString()"
+        },
+        "$other": {
+          ".validate": "auth != null && auth.token.email_verified == true && auth.token.email == 'bfwcarmodificationpvtltd@gmail.com' && (auth.token.firebase.sign_in_provider == 'google.com' || auth.token.firebase.sign_in_provider == 'password')"
+        },
+        "deliveryAddress": {
+          ".validate": "newData.isString() && newData.val().length <= 500"
+        },
+        "paymentMethod": {
+          ".validate": "newData.isString() && (newData.val() == 'COD' || newData.val() == '')"
+        },
+        "partUrl": {
+          ".validate": "newData.isString() && newData.val().length <= 2048"
+        }
+      }
+    },
+    "bfw_tracking_orders": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.email == 'bfwcarmodificationpvtltd@gmail.com' && (auth.token.firebase.sign_in_provider == 'google.com' || auth.token.firebase.sign_in_provider == 'password')",
+      ".write": "auth != null && auth.token.email_verified == true && auth.token.email == 'bfwcarmodificationpvtltd@gmail.com' && (auth.token.firebase.sign_in_provider == 'google.com' || auth.token.firebase.sign_in_provider == 'password')",
+      "$id": {
+        ".validate": "(!data.child('customerTrackingCode').exists() || newData.child('customerTrackingCode').val() == data.child('customerTrackingCode').val()) && (!newData.child('customerTrackingCode').exists() || (newData.child('customerTrackingCode').isString() && newData.child('customerTrackingCode').val().matches(/^[0-9a-f]{32}$/)))"
+      }
+    },
+    "bfw_private_tracking": {
+      "$digest": {
+        ".read": "$digest.matches(/^[0-9a-f]{64}$/)",
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.email == 'bfwcarmodificationpvtltd@gmail.com' && (auth.token.firebase.sign_in_provider == 'google.com' || auth.token.firebase.sign_in_provider == 'password')",
+        ".validate": "$digest.matches(/^[0-9a-f]{64}$/) && newData.hasChildren(['stageIndex'])",
+        "stageIndex": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4"
+        },
+        "codAmount": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 9999999.99"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+html[data-bfw-mode="owner"] body { background:#080e18; }
+html[data-bfw-mode="owner"] body > :is(header, main, footer, #floatingContactWrap, #bfwCursorSpotlight, #bfwCursorRing, #bfwCursorDot) { display:none !important; }
+html[data-bfw-mode="owner"] #adminLoginModal > div { max-height:calc(100dvh - 2rem); overflow:auto; }
+#ownerFirebaseSetup[hidden] { display:none; }
+.bfw-page-editor { --editor-border:#8494a650; color:inherit; }
+.bfw-editor-head { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1.25rem; }
+.bfw-editor-head h3 { font-size:clamp(1.4rem,2.4vw,2rem); font-weight:750; letter-spacing:-.02em; }
+.bfw-editor-head p,.bfw-editor-card p { font-size:.93rem; line-height:1.5; margin:.3rem 0; }
+.bfw-editor-head a { border:1px solid var(--editor-border); border-radius:.6rem; padding:.6rem .8rem; font-weight:650; }
+.bfw-editor-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0, .85fr); gap:1rem; align-items:start; }
+.bfw-editor-card { border:1px solid var(--editor-border); padding:1rem; border-radius:.85rem; min-width:0; }
+.bfw-editor-card h4 { font-size:1.05rem; font-weight:750; margin-bottom:.5rem; }
+.bfw-editor-card label { display:grid; gap:.3rem; font-weight:650; font-size:.9rem; margin-top:.4rem; }
+.bfw-editor-card :is(select,input,textarea) { min-width:0; width:100%; min-height:2.55rem; border:1px solid var(--editor-border); border-radius:.55rem; padding:.47rem .6rem; font-size:.95rem; font-weight:400; background:#fff; }
+.dark .bfw-editor-card :is(select,input,textarea) { background:#0b1525; color-scheme:dark; }
+.bfw-editor-filters { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:.6rem; }
+.bfw-editor-fields { margin-top:.7rem; display:grid; gap:.36rem; max-height:59vh; overflow:auto; }
+.bfw-editor-fields button { text-align:left; border:1px solid var(--editor-border); border-radius:.55rem; padding:.6rem .65rem; line-height:1.25; }
+.bfw-editor-fields button[aria-pressed=true] { border-color:#0891b2; outline:1px solid #0891b2; background:#0891b21a; }
+.bfw-editor-fields small { display:block; margin-top:.25rem; opacity:.72; text-transform:capitalize; }
+.bfw-editor-sidebar { display:grid; gap:.75rem; }
+.bfw-editor-buttons { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem; }
+.bfw-editor-buttons button { border:1px solid var(--editor-border); border-radius:.55rem; padding:.55rem .72rem; font-size:.9rem; font-weight:700; }
+.bfw-editor-buttons button:first-child { background:#0e7490; color:#fff; }
+.bfw-editor-buttons button:disabled { opacity:.5; cursor:default; }
+.bfw-page-editor :is(a,input,textarea,button,select):focus-visible { outline:2px solid #0891b2; outline-offset:2px; }
+
+html[data-bfw-spacing="compact"] #siteViews > section:not(#home) { padding-block:2.75rem; }
+html[data-bfw-spacing="roomy"] #siteViews > section:not(#home) { padding-block:clamp(4rem,8vw,8rem); }
+@media (min-width: 700px) {
+  html[data-bfw-layout="two"] :is(#galleryGrid,#partsGrid,#servicesGrid) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html[data-bfw-layout="three"] :is(#galleryGrid,#partsGrid,#servicesGrid) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+html[data-bfw-motion="quiet"] :is(#siteViews > section, #siteViews .marquee-track) { animation-duration:0.001ms !important; animation-iteration-count:1 !important; }
+html[data-bfw-motion="off"] #siteViews, html[data-bfw-motion="off"] #siteViews *, html[data-bfw-motion="off"] .marquee-track { transition:none !important; animation:none !important; }
+html:is([data-bfw-motion="quiet"],[data-bfw-motion="off"]) :is(#heroCarLayer,#heroWordLayer,#heroShrinkWrapper,.reveal-up,.manifesto-word) { transform:none !important; opacity:1 !important; }
+html:is([data-bfw-motion="quiet"],[data-bfw-motion="off"]) :is(#bfwCursorSpotlight,#bfwCursorRing,#bfwCursorDot) { display:none !important; }
+html:is([data-bfw-motion="quiet"],[data-bfw-motion="off"]) :is(body,a,button,input,textarea,select) { cursor:auto !important; }
+@media (max-width:760px) {
+  .bfw-editor-grid { grid-template-columns:1fr; }
+  .bfw-editor-head { flex-wrap:wrap; }
+  .bfw-editor-fields { max-height:33vh; }
+}
+
+#adminHostedLink[hidden] { display:none; }
+#adminGoogleLoginBtn:disabled { opacity:.55; cursor:not-allowed; }
